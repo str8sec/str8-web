@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+	--color-ground: #fafbfd;
+	--color-surface: #f5f7fa;
+	--color-ink: #1a1c21;
+	--color-muted: #535966;
+	--color-hairline: #d3dae6;
+	--color-obsidian: #0e131b;
+	--color-obsidian-soft: #151c27;
+	--color-obsidian-border: #253041;
+	--color-cobalt: #2a7efb;
+	--color-cobalt-deep: #006bb4;
+	--color-emerald-ops: #017d73;
+	--color-crimson-alert: #bd271e;
+
+	--font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+	--font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+	body {
+		font-family: var(--font-sans);
+		background-color: var(--color-ground);
+		color: var(--color-ink);
+		overflow-x: hidden;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-display);
+		letter-spacing: -0.028em;
+	}
+
+	code,
+	pre,
+	.font-mono {
+		font-family: var(--font-mono);
+	}
+}
+
+.tech-grid-bg {
+	background-image:
+		linear-gradient(to right, rgba(211, 218, 230, 0.45) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(211, 218, 230, 0.45) 1px, transparent 1px);
+	background-size: 40px 40px;
+}
+
+.dark-grid-bg {
+	background-image:
+		linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+	background-size: 40px 40px;
+}
+
+.ouiIcon__fillSecondary {
+	opacity: 0.72;
+}
