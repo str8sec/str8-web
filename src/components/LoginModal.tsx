@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { CLOUD_DOMAIN, validateEmail, validateSelfHostUrl, validateWorkspaceSlug } from "../lib/routing.ts";
+import { CLOUD_DOMAIN, validateSelfHostUrl, validateWorkspaceSlug } from "../lib/routing.ts";
 import { OuiIcon } from "./OuiIcon.tsx";
 
 export type LoginModalTab = "cloud" | "selfhost";
@@ -16,12 +16,6 @@ export function LoginModal({ open, initialTab, onClose, onJumpToSelfHost }: Logi
 	const [workspaceInput, setWorkspaceInput] = useState("");
 	const [workspaceError, setWorkspaceError] = useState<string | null>(null);
 
-	const [reqEmail, setReqEmail] = useState("");
-	const [reqSlug, setReqSlug] = useState("");
-	const [reqLoading, setReqLoading] = useState(false);
-	const [reqError, setReqError] = useState<string | null>(null);
-	const [reqSuccess, setReqSuccess] = useState<string | null>(null);
-
 	const [selfHostInput, setSelfHostInput] = useState("");
 	const [selfHostError, setSelfHostError] = useState<string | null>(null);
 
@@ -31,8 +25,6 @@ export function LoginModal({ open, initialTab, onClose, onJumpToSelfHost }: Logi
 		if (!open) return;
 		setTab(initialTab);
 		setWorkspaceError(null);
-		setReqError(null);
-		setReqSuccess(null);
 		setSelfHostError(null);
 		const timer = window.setTimeout(() => firstInputRef.current?.focus(), 40);
 		const onKey = (event: KeyboardEvent) => {
@@ -58,48 +50,6 @@ export function LoginModal({ open, initialTab, onClose, onJumpToSelfHost }: Logi
 		}
 		setWorkspaceError(null);
 		window.location.assign(res.url);
-	}
-
-	async function handleEarlyAccess(event: FormEvent) {
-		event.preventDefault();
-		setReqError(null);
-		setReqSuccess(null);
-
-		if (!validateEmail(reqEmail)) {
-			setReqError("Please enter a valid work email address.");
-			return;
-		}
-		if (reqSlug.trim()) {
-			const slugCheck = validateWorkspaceSlug(reqSlug, { allowReserved: false });
-			if (!slugCheck.ok) {
-				setReqError(slugCheck.error);
-				return;
-			}
-		}
-
-		setReqLoading(true);
-		try {
-			const response = await fetch("/api/cloud-interest", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({
-					email: reqEmail.trim(),
-					workspaceSlug: reqSlug.trim(),
-				}),
-			});
-			const data = (await response.json()) as { ok?: boolean; error?: string; message?: string };
-			if (!response.ok || !data.ok) {
-				setReqError(data.error ?? "Unable to submit request right now.");
-				return;
-			}
-			setReqSuccess(data.message ?? "Early access request received.");
-			setReqEmail("");
-			setReqSlug("");
-		} catch {
-			setReqError("Network error while submitting request. Please try again.");
-		} finally {
-			setReqLoading(false);
-		}
 	}
 
 	function handleOpenSelfHost(event: FormEvent) {
@@ -206,56 +156,25 @@ export function LoginModal({ open, initialTab, onClose, onJumpToSelfHost }: Logi
 							</form>
 
 							<div className="border-t border-[#D3DAE6] pt-5">
-								<div className="mb-3 flex items-center justify-between gap-2">
+								<div className="mb-2 flex items-center justify-between gap-2">
 									<h3 className="text-[13px] font-semibold text-[#1A1C21]">
-										New to str8 Cloud? Request Early Access
+										Manage or create a str8 Cloud workspace
 									</h3>
-									<span className="rounded-sm bg-[#2A7EFB]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#006BB4]">
-										Phase 2
+									<span className="rounded-sm bg-[#017D73]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#017D73]">
+										Beta Live
 									</span>
 								</div>
-								<p className="mb-3 text-[12px] leading-relaxed text-[#535966]">
-									Automated isolated container provisioning ({`<team>.${CLOUD_DOMAIN}`}) is rolling out.
-									Reserve your workspace name below.
+								<p className="mb-4 text-[12px] leading-relaxed text-[#535966]">
+									Sign in or create an account on <code className="font-mono text-[#1A1C21]">cloud.{CLOUD_DOMAIN}</code>{" "}
+									to launch an isolated workspace with one-click console access.
 								</p>
-
-								{reqSuccess ? (
-									<div className="flex items-start gap-2.5 rounded-lg border border-[#017D73]/25 bg-[#017D73]/8 p-3 text-[13px] text-[#015D56]">
-										<OuiIcon type="checkInCircleFilled" size={15} className="mt-0.5 text-[#017D73]" />
-										<span>{reqSuccess}</span>
-									</div>
-								) : (
-									<form onSubmit={handleEarlyAccess} className="space-y-2.5">
-										<input
-											type="email"
-											value={reqEmail}
-											onChange={(e) => setReqEmail(e.target.value)}
-											placeholder="you@company.com"
-											required
-											className="w-full rounded-lg border border-[#D3DAE6] px-3 py-2 text-[13px] text-[#1A1C21] outline-none placeholder:text-[#8A94A6] focus:border-[#2A7EFB] focus:ring-2 focus:ring-[#2A7EFB]/20"
-										/>
-										<div className="flex overflow-hidden rounded-lg border border-[#D3DAE6] focus-within:border-[#2A7EFB] focus-within:ring-2 focus-within:ring-[#2A7EFB]/20">
-											<input
-												type="text"
-												value={reqSlug}
-												onChange={(e) => setReqSlug(e.target.value)}
-												placeholder="desired-workspace (optional)"
-												className="min-w-0 flex-1 px-3 py-2 font-mono text-[12px] text-[#1A1C21] outline-none placeholder:text-[#8A94A6]"
-											/>
-											<span className="flex items-center border-l border-[#D3DAE6] bg-[#F5F7FA] px-2.5 font-mono text-[12px] text-[#535966]">
-												.{CLOUD_DOMAIN}
-											</span>
-										</div>
-										{reqError && <p className="text-[12px] text-[#BD271E]">{reqError}</p>}
-										<button
-											type="submit"
-											disabled={reqLoading}
-											className="w-full rounded-lg bg-[#2A7EFB] px-4 py-2.5 text-[13px] font-medium text-white transition hover:bg-[#006BB4] disabled:cursor-not-allowed disabled:opacity-60"
-										>
-											{reqLoading ? "Submitting..." : "Request Cloud Workspace"}
-										</button>
-									</form>
-								)}
+								<a
+									href={`https://cloud.${CLOUD_DOMAIN}`}
+									className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#2A7EFB] px-4 py-2.5 text-[13px] font-medium text-white transition hover:bg-[#006BB4]"
+								>
+									Sign in or Create Account on str8 Cloud
+									<OuiIcon type="arrowRight" size={14} />
+								</a>
 							</div>
 						</div>
 					) : (

@@ -167,8 +167,8 @@ export function DeploySection({ onOpenCloudLogin }: DeploySectionProps) {
 									<p className="text-[13px] text-[#94A3B8]">Managed isolated workspaces</p>
 								</div>
 							</div>
-							<span className="rounded-sm bg-[#2A7EFB]/20 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#60A5FA]">
-								EARLY ACCESS
+							<span className="rounded-sm bg-[#017D73]/25 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#34D399]">
+								BETA LIVE
 							</span>
 						</div>
 
@@ -191,24 +191,24 @@ export function DeploySection({ onOpenCloudLogin }: DeploySectionProps) {
 
 						<div className="mt-auto pt-8">
 							<div className="flex flex-col gap-2.5">
-								<button
-									type="button"
-									onClick={onOpenCloudLogin}
-									className="w-full rounded-lg bg-[#2A7EFB] px-4 py-2.5 text-[13px] font-medium text-white transition hover:bg-[#1D6FE5]"
+								<a
+									href="https://cloud.str8sec.id"
+									className="block w-full rounded-lg bg-[#2A7EFB] px-4 py-2.5 text-center text-[13px] font-medium text-white transition hover:bg-[#1D6FE5]"
 								>
-									Request Cloud Workspace
-								</button>
+									Create Free Workspace
+								</a>
 								<button
 									type="button"
 									onClick={onOpenCloudLogin}
 									className="w-full rounded-lg border border-[#334155] bg-[#151C27] px-4 py-2.5 text-[13px] font-medium text-[#E2E8F0] transition hover:border-[#64748B] hover:text-white"
 								>
-									Sign in to Existing Workspace
+									Open Existing Workspace
 								</button>
 							</div>
 							<p className="mt-3 text-[12px] leading-relaxed text-[#94A3B8]">
-								Automated Phase 2 Docker provisioning is rolling out in batches. Need str8 today?
-								Self-host runs with identical features.
+								Email verification and isolated per-tenant container provisioning are live on{" "}
+								<code className="font-mono text-[#E2E8F0]">cloud.str8sec.id</code> (limited beta
+								capacity).
 							</p>
 						</div>
 					</article>
