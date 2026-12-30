@@ -1,6 +1,9 @@
+import type { OuiIconType } from "../components/OuiIcon.tsx";
+
 export const LINKS = {
 	github: "https://github.com/str8sec/str8",
 	githubFlow: "https://github.com/str8sec/str8-flow",
+	cloudPortal: "https://cloud.str8sec.id",
 	release: "https://github.com/str8sec/str8/releases/tag/v1.3.0",
 	deploymentDocs: "https://github.com/str8sec/str8/blob/main/docs/en/DEPLOYMENT.md",
 	architectureDocs: "https://github.com/str8sec/str8/blob/main/docs/en/ARCHITECTURE.md",
@@ -8,224 +11,381 @@ export const LINKS = {
 	license: "https://github.com/str8sec/str8/blob/main/LICENSE",
 } as const;
 
-export interface WuiTab {
+export interface HeroIncident {
 	id: string;
-	label: string;
-	path: string;
-	image: string;
-	caption: string;
+	severity: "CRITICAL" | "HIGH";
+	title: string;
+	host: string;
+	source: string;
+	mitre: string;
+	hashPrefix: string;
+	feeds: string;
+	confidence: string;
+	summary: string;
+	actionLabel: string;
+	containedLabel: string;
+	restoreLabel: string;
+	ackMs: number;
+	auditHash: string;
 }
 
-export const WUI_TABS: WuiTab[] = [
+export const HERO_INCIDENTS: HeroIncident[] = [
 	{
-		id: "overview",
-		label: "Overview",
-		path: "/",
-		image: "/images/str8-overview.png",
-		caption: "Unified SOC hub showing active Rust agents, stack health, threat events, and quick module navigation.",
+		id: "INC-4091",
+		severity: "CRITICAL",
+		title: "drop.bin dropped in Downloads",
+		host: "linux-01",
+		source: "FIM sha256",
+		mitre: "T1204.002",
+		hashPrefix: "9f86d081884c",
+		feeds: "4 of 6 malicious",
+		confidence: "96%",
+		summary:
+			"Metadata and hash match known loader families across VirusTotal, MalwareBazaar, MISP OSINT, and OTX. Raw file stayed on disk.",
+		actionLabel: "Quarantine file",
+		containedLabel: "Locked in Vault (chmod 0000)",
+		restoreLabel: "Restore file",
+		ackMs: 17,
+		auditHash: "a4c19d7e0b23",
+	},
+	{
+		id: "INC-4092",
+		severity: "HIGH",
+		title: "login-verify.example contacted",
+		host: "win-02",
+		source: "URL telemetry",
+		mitre: "T1566.002",
+		hashPrefix: "3b14f209c8a1",
+		feeds: "2 of 2 URL feeds hit",
+		confidence: "91%",
+		summary:
+			"Flagged for credential phishing by Google Safe Browsing and URLScan.io. Protected allowlist passed.",
+		actionLabel: "Sinkhole domain",
+		containedLabel: "Host sinkhole active",
+		restoreLabel: "Remove sinkhole",
+		ackMs: 15,
+		auditHash: "e72f018b64d9",
+	},
+	{
+		id: "INC-4093",
+		severity: "HIGH",
+		title: "curl pipe to shell (rule 110051)",
+		host: "prod-web-03",
+		source: "/proc lineage",
+		mitre: "T1059.004",
+		hashPrefix: "7d42e110a5bc",
+		feeds: "Behavioral chain",
+		confidence: "88%",
+		summary:
+			"Unexpected child shell spawned from curl under an application account. Queued for analyst approval before terminating.",
+		actionLabel: "Approve HITL",
+		containedLabel: "Process stopped via HITL",
+		restoreLabel: "Mark resolved",
+		ackMs: 19,
+		auditHash: "c9804ab215f1",
+	},
+];
+
+export interface ProofPlatform {
+	label: string;
+	icon: OuiIconType;
+}
+
+export const PROOF_PLATFORMS: ProofPlatform[] = [
+	{ label: "Linux /proc", icon: "osLinux" },
+	{ label: "Windows Sysmon", icon: "osWindows" },
+	{ label: "macOS Rust", icon: "osMac" },
+	{ label: "SQLite FTS5", icon: "database" },
+	{ label: "6 Intel Feeds", icon: "securityApp" },
+	{ label: "MCP Server", icon: "console" },
+];
+
+export interface PolicyModeContent {
+	id: "auto" | "hitl";
+	label: string;
+	shortSub: string;
+	heading: string;
+	sentence: string;
+	bg: string;
+	ink: string;
+	mutedInk: string;
+	statusLine: string;
+	detail: string;
+}
+
+export const POLICY_MODES: Record<"auto" | "hitl", PolicyModeContent> = {
+	auto: {
+		id: "auto",
+		label: "Auto",
+		shortSub: "CRITICAL events",
+		heading: "Contain on sight.",
+		sentence:
+			"When threat intel consensus and AI triage agree on a critical malware hit, soar-agent locks the file in the Quarantine Vault in under 20 ms.",
+		bg: "#0F141D",
+		ink: "#FFFFFF",
+		mutedInk: "#C6D0DE",
+		statusLine: "Vault lock: 14 to 20 ms ACK, reversible",
+		detail: "Every automatic action appends a SHA-256 hash-chained audit record.",
+	},
+	hitl: {
+		id: "hitl",
+		label: "HITL",
+		shortSub: "Approve first",
+		heading: "Gate every action.",
+		sentence:
+			"Route high-severity process chains and phishing sinkholes to Telegram callbacks or the Web Console so analysts approve or dismiss before execution.",
+		bg: "#005EA6",
+		ink: "#FFFFFF",
+		mutedInk: "#DCEAF8",
+		statusLine: "Channels: Telegram Bot and Web HITL queue",
+		detail: "Protected allowlists prevent accidental blocking of core infrastructure.",
+	},
+};
+
+export interface PipelineStage {
+	id: string;
+	clause: string;
+	fieldBg: string;
+	fieldInk: string;
+	badgeText: string;
+	badgeBg: string;
+	badgeInk: string;
+	rows: { label: string; value: string }[];
+	footerStat: string;
+}
+
+export const PIPELINE_STAGES: PipelineStage[] = [
+	{
+		id: "hash",
+		clause: "First the agent\nhashes it.",
+		fieldBg: "#F2F5F9",
+		fieldInk: "#0F141D",
+		badgeText: "Captured",
+		badgeBg: "#DCE8F6",
+		badgeInk: "#004B86",
+		rows: [
+			{ label: "Host", value: "linux-01" },
+			{ label: "Artifact", value: "drop.bin" },
+			{ label: "Payload", value: "1.4 KB metadata" },
+		],
+		footerStat: "Raw file stays on disk",
+	},
+	{
+		id: "feeds",
+		clause: "Then six feeds\nvote on it.",
+		fieldBg: "#DCE8F6",
+		fieldInk: "#0F141D",
+		badgeText: "4 of 6 hit",
+		badgeBg: "#FEF3C7",
+		badgeInk: "#92400E",
+		rows: [
+			{ label: "VT / MB / OTX", value: "Malicious" },
+			{ label: "Cache TTL", value: "7d malicious" },
+			{ label: "Indexer RAM", value: "39.57 MiB" },
+		],
+		footerStat: "SQLite WAL and FTS5",
+	},
+	{
+		id: "triage",
+		clause: "Then AI maps\nthe tactic.",
+		fieldBg: "#005EA6",
+		fieldInk: "#FFFFFF",
+		badgeText: "T1204.002",
+		badgeBg: "#FDE8E7",
+		badgeInk: "#9E1C14",
+		rows: [
+			{ label: "Orchestrator", value: "str8-flow" },
+			{ label: "Idle RAM", value: "5.49 MiB" },
+			{ label: "Confidence", value: "96% critical" },
+		],
+		footerStat: "Primary + fallback LLM",
+	},
+	{
+		id: "vault",
+		clause: "Then the vault\nlocks it.",
+		fieldBg: "#0F141D",
+		fieldInk: "#FFFFFF",
+		badgeText: "Contained",
+		badgeBg: "#DFF4F2",
+		badgeInk: "#01635B",
+		rows: [
+			{ label: "Action", value: "chmod 0000" },
+			{ label: "ACK latency", value: "17 ms" },
+			{ label: "Audit chain", value: "SHA-256 verified" },
+		],
+		footerStat: "One-click restore ready",
+	},
+];
+
+export interface ConsoleCommand {
+	id: string;
+	name: string;
+	keycap: string;
+	path: string;
+	description: string;
+	image: string;
+	alt: string;
+	thumbLabel: string;
+}
+
+export const CONSOLE_COMMANDS: ConsoleCommand[] = [
+	{
+		id: "fim",
+		name: "File Integrity Vault",
+		keycap: "F",
+		path: "/fim",
+		description:
+			"Inspect MD5, SHA-1, SHA-256 diffs, permissions, inode changes, and restore quarantined files across Linux and Windows.",
+		image: "/images/str8-fim.png",
+		alt: "str8 File Integrity Monitoring view showing tracked files and hash diffs",
+		thumbLabel: "FIM Vault",
 	},
 	{
 		id: "events",
-		label: "Security Events",
+		name: "Security Events & WAL",
+		keycap: "E",
 		path: "/events",
+		description:
+			"Search and filter alerts served by soar-indexer-rs in 39.57 MiB RAM, with CSV export and direct response triggers.",
 		image: "/images/str8-events.png",
-		caption: "Server-side search, severity and agent filtering, daily trends, CSV export, and Active Response triggers.",
-	},
-	{
-		id: "intel",
-		label: "Threat Intel & AI",
-		path: "/threat-intel",
-		image: "/images/str8-threat-intel.png",
-		caption: "Multi-source consensus verdicts paired with AI reasoning, MITRE ATT&CK mapping, and mitigation guidance.",
+		alt: "str8 Security Events console showing alert timeline and top endpoints",
+		thumbLabel: "Events",
 	},
 	{
 		id: "mitre",
-		label: "MITRE ATT&CK",
+		name: "MITRE ATT&CK Matrix",
+		keycap: "M",
 		path: "/mitre",
+		description:
+			"Review 30-day rule telemetry plotted against ATT&CK tactics, including process_chain.rs rules 110001 to 110055.",
 		image: "/images/str8-mitre.png",
-		caption: "Live 30-day rule telemetry mapped across tactics and techniques backed by soar-indexer-rs.",
+		alt: "str8 MITRE ATT&CK matrix highlighting active rule hits",
+		thumbLabel: "MITRE",
 	},
 	{
-		id: "network",
-		label: "Network Map",
-		path: "/network-map",
-		image: "/images/str8-network-map.png",
-		caption: "Hub-and-spoke fleet topology with host risk indicators across Linux, Windows, and macOS endpoints.",
+		id: "intel",
+		name: "Threat Intel & AI Triage",
+		keycap: "T",
+		path: "/threat-intel",
+		description:
+			"Read consolidated verdicts from six feeds alongside primary and fallback LLM reasoning across Gemini, OpenAI, Anthropic, or Ollama.",
+		image: "/images/str8-threat-intel.png",
+		alt: "str8 Threat Intel and AI triage verdict breakdown",
+		thumbLabel: "Threat Intel",
 	},
 	{
 		id: "agents",
-		label: "Fleet Agents",
+		name: "Fleet Agent Control",
+		keycap: "A",
 		path: "/agents",
+		description:
+			"Monitor Rust soar-agent v0.4.0 health, poll token rotation, vault sync status, and 14 to 20 ms command execution ACKs.",
 		image: "/images/str8-agents.png",
-		caption: "Command execution ACK history, Quarantine Vault manifest sync, one-click restore, and poll token rotation.",
+		alt: "str8 Fleet Agents view listing active Rust endpoints",
+		thumbLabel: "Agents",
 	},
 	{
-		id: "fim",
-		label: "File Integrity",
-		path: "/fim",
-		image: "/images/str8-fim.png",
-		caption: "Per-file forensic inventory tracking MD5, SHA1, SHA256, permissions, ownership, inode, and change history.",
+		id: "network",
+		name: "Fleet Network Map",
+		keycap: "N",
+		path: "/network-map",
+		description:
+			"View hub-and-spoke endpoint relationships with risk status indicators and quick pivot into host alert logs.",
+		image: "/images/str8-network-map.png",
+		alt: "str8 interactive network map plotting fleet endpoints",
+		thumbLabel: "Network Map",
+	},
+	{
+		id: "overview",
+		name: "Overview & MCP Server",
+		keycap: "O",
+		path: "/",
+		description:
+			"Check module health from one console or connect AI coding tools via JSON-RPC 2.0 stdio with 2FA-gated scoped API keys.",
+		image: "/images/str8-overview.png",
+		alt: "str8 Overview dashboard showing platform health and modules",
+		thumbLabel: "Overview",
 	},
 ];
 
-export interface MetricItem {
-	value: string;
-	label: string;
-	detail: string;
-}
+export const FILMSTRIP_IDS = ["overview", "events", "mitre", "network"] as const;
 
-export const FOOTPRINT_METRICS: MetricItem[] = [
-	{
-		value: "5.49 MiB",
-		label: "str8-flow idle RAM",
-		detail: "Native Rust orchestrator replacing heavy legacy workflow runtimes.",
-	},
-	{
-		value: "39.57 MiB",
-		label: "soar-indexer-rs RAM",
-		detail: "OpenSearch-compatible SQLite WAL/FTS5 replacing ~2.6 GiB JVM/Wazuh.",
-	},
-	{
-		value: "14-20 ms",
-		label: "ACK latency",
-		detail: "Cross-platform soar-agent v0.4.0 command reporting on Rust.",
-	},
-	{
-		value: "6 Feeds",
-		label: "Threat intel consensus",
-		detail: "VirusTotal, MISP, MalwareBazaar, OTX, Google Safe Browsing, URLScan.io.",
-	},
-];
-
-export interface PipelineStep {
-	step: string;
-	title: string;
-	component: string;
-	summary: string;
-	detail: string;
-}
-
-export const PIPELINE_STEPS: PipelineStep[] = [
-	{
-		step: "01",
-		title: "Endpoint Detection",
-		component: "soar-agent v0.4.0",
-		summary: "Monitors ~/Downloads, ~/Desktop, USB mounts, and canary decoys with /proc and Sysmon rules 110001-110055.",
-		detail: "Only file metadata and SHA-256 hashes leave the endpoint (1-2 KB payload). Raw file contents are never uploaded.",
-	},
-	{
-		step: "02",
-		title: "Noise Filtering",
-		component: "Pre-filter Engine",
-		summary: "Suppresses temporary browser downloads, 0-byte artifacts, post-quarantine deletes, and 5-minute duplicates.",
-		detail: "Keeps external threat intelligence API quotas focused strictly on real, actionable endpoint changes.",
-	},
-	{
-		step: "03",
-		title: "Multi-Source Intel",
-		component: "SQLite Verdict Cache",
-		summary: "Evaluates hashes and URLs across 6 intelligence feeds backed by a differential-TTL cache.",
-		detail: "Cache TTLs: 7 days malicious, 24 hours clean, 6 hours unknown. Works cleanly with local MISP OSINT feeds.",
-	},
-	{
-		step: "04",
-		title: "AI Agent Triage",
-		component: "Primary + Fallback LLM",
-		summary: "Generates structured reasoning, MITRE ATT&CK mapping, and response recommendations.",
-		detail: "Dynamic routing across Gemini, OpenAI, Anthropic, or self-hosted Ollama/vLLM with automatic failover.",
-	},
-	{
-		step: "05",
-		title: "Tiered Containment",
-		component: "Auto + HITL Governance",
-		summary: "Isolates CRITICAL high-confidence threats immediately while escalating HIGH incidents for analyst review.",
-		detail: "Analysts approve or dismiss actions directly through interactive Telegram callbacks or the Web Console HITL queue.",
-	},
-	{
-		step: "06",
-		title: "Vault & Audit Trail",
-		component: "SHA-256 Hash Chain",
-		summary: "Locks malicious files inside Quarantine Vault (chmod 0000 or Windows ACLs) with one-click restore.",
-		detail: "Every detection, approval, and endpoint ACK is recorded in a tamper-evident hash-chained audit trail.",
-	},
-];
-
-export interface InstallTab {
+export interface InstallPreset {
 	id: string;
 	label: string;
-	hint: string;
 	command: string;
 }
 
-export const INSTALL_TABS: InstallTab[] = [
+export const INSTALL_PRESETS: InstallPreset[] = [
 	{
 		id: "https",
-		label: "Production HTTPS",
-		hint: "Deploys the full Native Rust Core stack with automatic TLS certificates via Caddy.",
+		label: "HTTPS",
 		command:
 			"curl -fsSL https://raw.githubusercontent.com/str8sec/str8/main/deploy/selfhost/install.sh | sudo bash -s -- --domain str8.yourcompany.com",
 	},
 	{
 		id: "local",
-		label: "Local / HTTP",
-		hint: "Starts on http://localhost:3000 with auto-generated secrets and zero external proxy setup.",
+		label: "Local",
 		command:
 			"curl -fsSL https://raw.githubusercontent.com/str8sec/str8/main/deploy/selfhost/install.sh | bash",
 	},
 	{
 		id: "telegram",
-		label: "Pinned v1.3.0 + Telegram",
-		hint: "Pins a SemVer multi-arch release and enables the Telegram HITL callback poller and health monitor.",
+		label: "v1.3.0 + TG",
 		command:
 			"curl -fsSL https://raw.githubusercontent.com/str8sec/str8/main/deploy/selfhost/install.sh | sudo bash -s -- --domain str8.yourcompany.com --version 1.3.0 --with-telegram",
 	},
 ];
 
-export interface ArchLayer {
-	layer: string;
-	title: string;
-	items: string[];
+export interface DeployMode {
+	id: "selfhost" | "cloud" | "hybrid";
+	name: string;
+	figure: string;
+	period: string;
+	description: string;
+	primaryLabel: string;
+	primaryHref?: string;
+	primaryAction?: "cloud-login" | "selfhost-login";
+	secondaryLabel?: string;
+	secondaryAction?: "cloud-login" | "selfhost-login";
+	secondaryHref?: string;
 }
 
-export const ARCH_LAYERS: ArchLayer[] = [
+export const DEPLOY_MODES: DeployMode[] = [
 	{
-		layer: "Layer 1",
-		title: "Endpoint Fleet",
-		items: [
-			"soar-agent v0.4.0 in Rust (Linux, Windows, macOS)",
-			"FIM + process_chain.rs (Sysmon and /proc rules 110001-110055)",
-			"Quarantine Vault, heartbeat manifest sync, command ACKs",
-			"Optional legacy Wazuh Agent compatibility",
-		],
+		id: "selfhost",
+		name: "Self-Host",
+		figure: "$0",
+		period: "GPL-2.0 forever",
+		description:
+			"Run the Native Rust Core stack on your own Linux host with multi-arch images, SQLite WAL/FTS5 storage, and optional automatic Caddy TLS. No JVM heap tuning required.",
+		primaryLabel: "Open self-hosted instance",
+		primaryAction: "selfhost-login",
+		secondaryLabel: "Read deployment guide",
+		secondaryHref: LINKS.deploymentDocs,
 	},
 	{
-		layer: "Layer 2",
-		title: "Orchestration & AI",
-		items: [
-			"str8-flow native Rust workflow engine (5.49 MiB idle RAM)",
-			"Primary and fallback LLM provider routing",
-			"Optional n8n 2.48.8 legacy playbook baseline",
-			"soar_mcp_server.py (JSON-RPC 2.0 stdio MCP server)",
-		],
+		id: "cloud",
+		name: "str8 Cloud",
+		figure: "Beta",
+		period: "isolated tenant",
+		description:
+			"Sign in with Google or email verification on cloud.str8sec.id. Each workspace runs inside dedicated containers and isolated SQLite volumes under its own subdomain.",
+		primaryLabel: "Launch str8 Cloud",
+		primaryHref: LINKS.cloudPortal,
+		secondaryLabel: "Open existing workspace",
+		secondaryAction: "cloud-login",
 	},
 	{
-		layer: "Layer 3",
-		title: "Control Plane & Intel",
-		items: [
-			"fleet-monitor API with SQLite durable event store",
-			"soar-indexer-rs (Axum + SQLite WAL/FTS5 on :9200)",
-			"misp-index CIRCL OSINT feed sync and differential TTL cache",
-			"RBAC with token_version revalidation and scoped M2M keys",
-		],
-	},
-	{
-		layer: "Layer 4",
-		title: "Dashboard & HITL",
-		items: [
-			"Next.js 16.5 str8 Web UI with single-domain /install portal",
-			"Web HITL approval queue and alert triage lifecycle",
-			"Bidirectional Telegram Bot callbacks and alert-log service",
-			"fleet-tui.py curses console over SSH",
-		],
+		id: "hybrid",
+		name: "Hybrid Wazuh",
+		figure: "4.14+",
+		period: "hybrid mode",
+		description:
+			"Keep existing Wazuh agents and n8n 2.48 playbooks while routing endpoint alerts into str8-flow, soar-indexer-rs, and the Next.js Web HITL queue.",
+		primaryLabel: "Read architecture docs",
+		primaryHref: LINKS.architectureDocs,
+		secondaryLabel: "Inspect threat model",
+		secondaryHref: LINKS.threatModelDocs,
 	},
 ];
