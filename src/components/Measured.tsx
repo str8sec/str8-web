@@ -21,7 +21,7 @@ const DOTS: readonly Dot[] = CONTAINMENT_RUNS.map((seconds, i) => {
 });
 
 const OUTCOMES = [
-	{ id: "locked", count: 25, label: "locked automatically" },
+	{ id: "locked", count: 25, label: "marked for automatic locking" },
 	{ id: "review", count: 2, label: "sent to an analyst" },
 	{ id: "missed", count: 3, label: "missed" },
 ] as const;
@@ -111,7 +111,8 @@ export function Measured() {
 					<div className="measured-side">
 						<figure>
 							<figcaption>
-								<h3>It caught 27 of 30 known malware samples</h3>
+								<h3>It flagged 27 of 30 known malware hashes</h3>
+								<p>We sent hashes and file names, not the malware files themselves.</p>
 							</figcaption>
 							<div className="cells" aria-hidden="true">
 								{OUTCOME_CELLS.map((cell) => (
@@ -150,7 +151,7 @@ export function Measured() {
 					<p>
 						Unknown documents and archives, including Office files with macros, are logged without
 						asking you. The timed runs used the harmless EICAR test file, on one endpoint, one file
-						at a time. Brand new malware may do worse than these samples did.{" "}
+						at a time. Brand new malware may do worse than these known hashes did.{" "}
 						<a href={LINKS.metricsDocs}>Read the full evaluation</a> (in Indonesian).
 					</p>
 				</div>
