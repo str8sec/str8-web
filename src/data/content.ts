@@ -31,7 +31,7 @@ export const CONSOLE_VIEWS: readonly ConsoleView[] = [
 		title: "Start with what needs you",
 		body: "Every alert from every endpoint, sorted by severity and triage state. Filter it, export it to CSV, or act on it from the same row.",
 		image: "/images/str8-events.webp",
-		zoom: { src: "/images/zoom-events.webp", width: 1362, height: 566 },
+		zoom: { src: "/images/zoom-events.webp", width: 1378, height: 577 },
 		alt: "Security events view with severity totals, a severity breakdown chart and triage filters",
 	},
 	{
@@ -40,7 +40,7 @@ export const CONSOLE_VIEWS: readonly ConsoleView[] = [
 		title: "Read why, not only what",
 		body: "Each verdict shows which feeds agreed, how the AI read it, the ATT&CK technique and what to do next.",
 		image: "/images/str8-threat-intel.webp",
-		zoom: { src: "/images/zoom-threat-intel.webp", width: 1502, height: 246 },
+		zoom: { src: "/images/zoom-threat-intel.webp", width: 1140, height: 268 },
 		alt: "Threat intelligence view explaining a malicious double-extension file, with a quarantine button",
 	},
 	{
@@ -49,7 +49,7 @@ export const CONSOLE_VIEWS: readonly ConsoleView[] = [
 		title: "Follow one file through time",
 		body: "Hashes, owner, permissions and inode for each watched path, with the full history of how they changed.",
 		image: "/images/str8-fim.webp",
-		zoom: { src: "/images/zoom-fim.webp", width: 1390, height: 598 },
+		zoom: { src: "/images/zoom-fim.webp", width: 1365, height: 545 },
 		alt: "Integrity monitoring view with a file list and the metadata of one selected file",
 	},
 	{
@@ -58,17 +58,17 @@ export const CONSOLE_VIEWS: readonly ConsoleView[] = [
 		title: "See which techniques hit you",
 		body: "Thirty days of rule hits laid over the ATT&CK matrix, from phishing links to LOLBin and ransomware chains.",
 		image: "/images/str8-mitre.webp",
-		zoom: { src: "/images/zoom-mitre.webp", width: 1060, height: 372 },
+		zoom: { src: "/images/zoom-mitre.webp", width: 1080, height: 380 },
 		alt: "MITRE ATT&CK matrix with the techniques that had rule hits highlighted",
 	},
 	{
 		id: "network",
-		tab: "Network map",
+		tab: "Fleet grid",
 		title: "Spot the risky host",
-		body: "All endpoints around one control plane, marked by risk. Pick a node to open its alerts.",
+		body: "Every endpoint as a card under one control plane, marked by risk. Filter by risk, or open a host to see its details.",
 		image: "/images/str8-network-map.webp",
-		zoom: { src: "/images/zoom-network-map.webp", width: 1335, height: 397 },
-		alt: "Network map showing endpoints connected to the str8 control plane",
+		zoom: { src: "/images/zoom-network-map.webp", width: 1340, height: 335 },
+		alt: "Fleet grid with the str8 control plane and one card per endpoint, showing its risk",
 	},
 	{
 		id: "agents",
@@ -76,7 +76,7 @@ export const CONSOLE_VIEWS: readonly ConsoleView[] = [
 		title: "Run the fleet from one list",
 		body: "Approve new machines, rotate their tokens, start a scan and check that each command was carried out.",
 		image: "/images/str8-agents.webp",
-		zoom: { src: "/images/zoom-agents.webp", width: 1390, height: 471 },
+		zoom: { src: "/images/zoom-agents.webp", width: 1319, height: 456 },
 		alt: "Agent list with operating system, status and version for each endpoint",
 	},
 ];
