@@ -15,10 +15,11 @@ const SECURITY_HEADERS: Record<string, string> = {
 	"Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 	"Content-Security-Policy": [
 		"default-src 'self'",
-		"script-src 'self'",
-		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-		"font-src 'self' https://fonts.gstatic.com data:",
-		"img-src 'self' data: https:",
+		// Vite's dev server injects an inline preamble; production stays strict.
+		`script-src 'self'${import.meta.env.DEV ? " 'unsafe-inline'" : ""}`,
+		"style-src 'self' 'unsafe-inline'",
+		"font-src 'self'",
+		"img-src 'self' data:",
 		"connect-src 'self'",
 		"frame-ancestors 'none'",
 		"base-uri 'self'",
@@ -52,7 +53,9 @@ function jsonResponse(payload: unknown, status = 200): Response {
 
 async function readBoundedJson(
 	request: Request,
-): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; error: string; status: number }> {
+): Promise<
+	{ ok: true; data: Record<string, unknown> } | { ok: false; error: string; status: number }
+> {
 	const contentLength = Number(request.headers.get("content-length") ?? "0");
 	if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
 		return { ok: false, error: "Request body exceeds 4 KB limit.", status: 413 };
@@ -93,7 +96,8 @@ export default {
 			if (!parsed.ok) {
 				return jsonResponse({ ok: false, error: parsed.error }, parsed.status);
 			}
-			const email = typeof parsed.data.email === "string" ? parsed.data.email.trim().toLowerCase() : "";
+			const email =
+				typeof parsed.data.email === "string" ? parsed.data.email.trim().toLowerCase() : "";
 			if (!validateEmail(email)) {
 				return jsonResponse({ ok: false, error: "Please enter a valid work email address." }, 400);
 			}

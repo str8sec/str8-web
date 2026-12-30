@@ -9,7 +9,7 @@ export default defineConfig({
 		entrypoint,
 		domains: ["str8sec.id", "www.str8sec.id"],
 		assets: {
-			notFoundHandling: "single-page-application",
+			notFoundHandling: "404-page",
 			runWorkerFirst: true,
 		},
 		env: {
