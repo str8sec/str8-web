@@ -8,6 +8,8 @@ export const LINKS = {
 	threatModelDocs: "https://github.com/str8sec/str8/blob/main/docs/en/THREAT-MODEL.md",
 	metricsDocs: "https://github.com/str8sec/str8/blob/main/docs/evaluasi/EVALUASI-METRIK.md",
 	rawRuns: "https://github.com/str8sec/str8/blob/main/docs/evaluasi/bench-mttr-drop-20261225.json",
+	contributing: "https://github.com/str8sec/str8/blob/main/CONTRIBUTING.md",
+	issues: "https://github.com/str8sec/str8/issues",
 	license: "https://github.com/str8sec/str8/blob/main/LICENSE",
 } as const;
 
