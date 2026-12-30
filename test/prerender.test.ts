@@ -5,7 +5,7 @@ it("puts the landing page copy in the HTML", () => {
 	const html = render("/");
 	expect(html).toContain("Malware lands.");
 	expect(html).toContain("What is str8?");
-	expect(html).toContain("It caught 27 of 30 known malware samples");
+	expect(html).toContain("It flagged 27 of 30 known malware hashes");
 });
 
 it("renders each page at its own path and nothing else", () => {
