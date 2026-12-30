@@ -18,7 +18,12 @@ export function useMediaQuery(query: string): boolean {
 		},
 		[query],
 	);
-	return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches);
+	// The prerendered HTML has no screen, so it always gets the narrow layout.
+	return useSyncExternalStore(
+		subscribe,
+		() => window.matchMedia(query).matches,
+		() => false,
+	);
 }
 
 const AUTOPLAY_DELAY_MS = 700;

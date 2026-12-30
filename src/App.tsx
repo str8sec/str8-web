@@ -8,6 +8,8 @@ import { HeroPlaybook } from "./components/HeroPlaybook.tsx";
 import { LegalPage } from "./components/LegalPage.tsx";
 import { LoginModal } from "./components/LoginModal.tsx";
 import { Measured } from "./components/Measured.tsx";
+import { NotFound } from "./components/NotFound.tsx";
+import { Questions } from "./components/Questions.tsx";
 import { SiteFooter } from "./components/SiteFooter.tsx";
 import { SiteHeader } from "./components/SiteHeader.tsx";
 import { WorksWith } from "./components/WorksWith.tsx";
@@ -67,6 +69,7 @@ function LandingPage() {
 					</div>
 				</section>
 				<Measured />
+				<Questions />
 				<Deploy onOpenLogin={openLogin} />
 			</main>
 			<SiteFooter onOpenLogin={openLogin} />
@@ -80,9 +83,10 @@ function LandingPage() {
 	);
 }
 
-export function App() {
-	const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+export function App({ path }: { path: string }) {
+	const pathname = path.replace(/\/+$/, "") || "/";
+	if (pathname === "/") return <LandingPage />;
 	if (pathname === "/privacy") return <LegalPage kind="privacy" />;
 	if (pathname === "/terms") return <LegalPage kind="terms" />;
-	return <LandingPage />;
+	return <NotFound />;
 }

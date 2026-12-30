@@ -1,13 +1,14 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { hydrateRoot } from "react-dom/client";
 import { App } from "./App.tsx";
 import "./index.css";
 
 const rootEl = document.getElementById("root");
 if (rootEl) {
-	createRoot(rootEl).render(
+	hydrateRoot(
+		rootEl,
 		<StrictMode>
-			<App />
+			<App path={window.location.pathname} />
 		</StrictMode>,
 	);
 }

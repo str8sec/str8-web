@@ -760,6 +760,20 @@
 	min-height: 7rem;
 }
 
+/* At this width "tall" only exists in the prerendered HTML, until React picks the layout. */
+@media (min-width: 1000px) {
+	.run[data-layout="tall"] {
+		max-width: none;
+		height: 27.25rem;
+		overflow: hidden;
+		visibility: hidden;
+	}
+
+	.control-rail .stage {
+		display: none;
+	}
+}
+
 /* Console tour */
 .tour {
 	margin-top: var(--section);
@@ -1631,6 +1645,61 @@
 	.limits {
 		grid-template-columns: 4fr 8fr;
 	}
+}
+
+/* Questions */
+.questions {
+	padding-top: var(--section);
+}
+
+.questions-grid {
+	display: grid;
+	gap: 2.5rem 4rem;
+	margin-top: 3rem;
+}
+
+@media (min-width: 700px) {
+	.questions-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (min-width: 1100px) {
+	.questions-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.questions h3 {
+	font-size: 1.25rem;
+	font-weight: 550;
+	letter-spacing: -0.015em;
+}
+
+.questions-grid p {
+	margin-top: 0.6rem;
+	color: var(--body);
+}
+
+.questions a {
+	color: var(--link);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* 404 */
+.lost {
+	display: grid;
+	justify-items: start;
+	align-content: center;
+	gap: 1.25rem;
+	min-height: 100svh;
+}
+
+.lost img {
+	width: auto;
+	height: 1.75rem;
+	margin-bottom: 1.5rem;
 }
 
 /* Deploy */

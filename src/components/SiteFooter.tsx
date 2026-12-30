@@ -10,6 +10,7 @@ const FOOTER_GROUPS = [
 			{ label: "Control", href: "#control" },
 			{ label: "Test it", href: "#lab" },
 			{ label: "Results", href: "#measured" },
+			{ label: "Questions", href: "#questions" },
 			{ label: "Install", href: "#deploy" },
 		],
 	},
