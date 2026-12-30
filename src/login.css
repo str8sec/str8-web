@@ -1,0 +1,43 @@
+/* Data-UI: Login dialog */
+[data-ui="login-dialog"] {
+	background-color: #ffffff;
+	color: #0f141d;
+	border-radius: 6px;
+	border: 1px solid #d5dde8;
+	box-shadow: 0 28px 64px rgba(9, 17, 30, 0.32);
+	overflow: clip;
+}
+
+[data-ui="login-dialog"] .ld-header {
+	border-bottom: 1px solid #e2e8f0;
+}
+
+[data-ui="login-dialog"] .ld-tabs {
+	border-bottom: 1px solid #e2e8f0;
+	background-color: #f2f5f9;
+}
+
+[data-ui="login-dialog"] .ld-tab-active {
+	background-color: #ffffff;
+	color: #0f141d;
+	border: 1px solid #d5dde8;
+}
+
+[data-ui="login-dialog"] .ld-input-wrap {
+	border: 1px solid #cbd5e1;
+	border-radius: 4px;
+	background-color: #ffffff;
+}
+
+[data-ui="login-dialog"] .ld-input-wrap:focus-within {
+	border-color: #006bb4;
+}
+
+[data-ui="login-dialog"] .ld-suffix {
+	border-left: 1px solid #cbd5e1;
+	background-color: #f2f5f9;
+}
+
+[data-ui="login-dialog"] .ld-divider {
+	border-top: 1px solid #e2e8f0;
+}

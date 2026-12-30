@@ -120,7 +120,10 @@ export function LoginModal({ open, initialTab, onClose, onJumpToSelfHost }: Logi
 					{tab === "cloud" ? (
 						<div className="space-y-6">
 							<form onSubmit={handleOpenWorkspace} className="space-y-3">
-								<label className="block text-[14px] font-medium text-[#0F141D]" htmlFor="workspace-input">
+								<label
+									className="block text-[14px] font-medium text-[#0F141D]"
+									htmlFor="workspace-input"
+								>
 									Open an existing workspace
 								</label>
 								<div className="ld-input-wrap flex overflow-hidden">
@@ -142,10 +145,7 @@ export function LoginModal({ open, initialTab, onClose, onJumpToSelfHost }: Logi
 									</span>
 								</div>
 								{workspaceError && <p className="text-[13px] text-[#BD271E]">{workspaceError}</p>}
-								<button
-									type="submit"
-									className="btn-primary w-full cursor-pointer"
-								>
+								<button type="submit" className="btn-primary w-full cursor-pointer">
 									<span>Continue to workspace</span>
 									<OuiIcon type="arrowRight" size={14} />
 								</button>
@@ -164,10 +164,7 @@ export function LoginModal({ open, initialTab, onClose, onJumpToSelfHost }: Logi
 									Sign in with Google or email on <code>cloud.{CLOUD_DOMAIN}</code> to launch an
 									isolated workspace.
 								</p>
-								<a
-									href={`https://cloud.${CLOUD_DOMAIN}`}
-									className="btn-accent w-full"
-								>
+								<a href={`https://cloud.${CLOUD_DOMAIN}`} className="btn-accent w-full">
 									<span>Open str8 Cloud portal</span>
 									<OuiIcon type="arrowRight" size={14} />
 								</a>
@@ -176,7 +173,10 @@ export function LoginModal({ open, initialTab, onClose, onJumpToSelfHost }: Logi
 					) : (
 						<div className="space-y-5">
 							<form onSubmit={handleOpenSelfHost} className="space-y-3">
-								<label className="block text-[14px] font-medium text-[#0F141D]" htmlFor="selfhost-input">
+								<label
+									className="block text-[14px] font-medium text-[#0F141D]"
+									htmlFor="selfhost-input"
+								>
 									Your self-hosted str8 URL
 								</label>
 								<div className="ld-input-wrap flex overflow-hidden">
@@ -194,10 +194,7 @@ export function LoginModal({ open, initialTab, onClose, onJumpToSelfHost }: Logi
 									/>
 								</div>
 								{selfHostError && <p className="text-[13px] text-[#BD271E]">{selfHostError}</p>}
-								<button
-									type="submit"
-									className="btn-primary w-full cursor-pointer"
-								>
+								<button type="submit" className="btn-primary w-full cursor-pointer">
 									<span>Open instance</span>
 									<OuiIcon type="popout" size={14} />
 								</button>
