@@ -149,7 +149,7 @@ export function Measured() {
 				<div className="limits">
 					<h3>Where it falls short today</h3>
 					<p>
-						Unknown documents and archives, including Office files with macros, are logged without
+						Unknown documents and archives without local static or macro triggers are logged without
 						asking you. The timed runs used the harmless EICAR test file, on one endpoint, one file
 						at a time. Brand new malware may do worse than these known hashes did.{" "}
 						<a href={LINKS.metricsDocs}>Read the benchmark documentation</a>.

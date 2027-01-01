@@ -49,9 +49,9 @@ export function LegalPage({ kind }: LegalPageProps) {
 							<h2 className="text-[20px] font-bold text-[#0F141D]">Endpoint Telemetry Privacy</h2>
 							<p>
 								The <code>soar-agent</code> endpoint agent transmits only file metadata (paths,
-								permissions, ownership, timestamps, inode) and cryptographic hashes (MD5, SHA-1,
-								SHA-256). Raw file contents are never uploaded to str8 Cloud or third-party threat
-								intelligence services.
+								permissions, ownership, timestamps, inode) and cryptographic SHA-256 hashes. Raw
+								file contents are never uploaded to str8 Cloud or third-party threat intelligence
+								services.
 							</p>
 						</section>
 
@@ -112,10 +112,10 @@ export function LegalPage({ kind }: LegalPageProps) {
 							<p>
 								For privacy questions, data access, or deletion requests, email{" "}
 								<a
-									href="mailto:raviarnankeren@gmail.com"
+									href="mailto:info@str8sec.id"
 									className="font-medium text-[#005EA6] hover:underline"
 								>
-									raviarnankeren@gmail.com
+									info@str8sec.id
 								</a>
 								.
 							</p>
@@ -185,10 +185,10 @@ export function LegalPage({ kind }: LegalPageProps) {
 							<p>
 								Questions about these Terms can be sent to{" "}
 								<a
-									href="mailto:raviarnankeren@gmail.com"
+									href="mailto:info@str8sec.id"
 									className="font-medium text-[#005EA6] hover:underline"
 								>
-									raviarnankeren@gmail.com
+									info@str8sec.id
 								</a>
 								.
 							</p>
