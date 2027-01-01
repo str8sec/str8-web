@@ -152,7 +152,7 @@ export function Measured() {
 						Unknown documents and archives, including Office files with macros, are logged without
 						asking you. The timed runs used the harmless EICAR test file, on one endpoint, one file
 						at a time. Brand new malware may do worse than these known hashes did.{" "}
-						<a href={LINKS.metricsDocs}>Read the full evaluation</a> (in Indonesian).
+						<a href={LINKS.metricsDocs}>Read the benchmark documentation</a>.
 					</p>
 				</div>
 			</div>

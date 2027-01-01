@@ -6,7 +6,7 @@ const NAV = [
 	{ label: "Console", href: "#console" },
 	{ label: "Control", href: "#control" },
 	{ label: "Results", href: "#measured" },
-	{ label: "Docs", href: LINKS.deploymentDocs },
+	{ label: "Docs", href: LINKS.docs },
 ] as const;
 
 export function SiteHeader({ onOpenLogin }: { onOpenLogin: () => void }) {
